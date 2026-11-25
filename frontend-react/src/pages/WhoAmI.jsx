@@ -13,7 +13,7 @@ export default function WhoAmI() {
       <NavBar />
 
       <main>
-        <InfoItem imgSrc="frontend-react\img\diego.jpeg" imgAlt="foto van mijzelf">
+        <InfoItem imgSrc="public/img/diego.jpeg" imgAlt="foto van mijzelf">
           <h2>Over mij:</h2>
           <p className="beschrijfing">
             Mijn naam is Diego van Hagen. Ik ben 20 jaar oud en studeer momenteel aan de Haagse
@@ -30,7 +30,7 @@ export default function WhoAmI() {
           </ul>
         </InfoItem>
 
-        <InfoItem imgSrc="frontend-react\img\error.png" imgAlt="placeholder">
+        <InfoItem imgSrc="/public/img/error.png" imgAlt="placeholder">
           <h2>Mijn ervaring:</h2>
           <p className="beschrijfing">Ik heb redelijke ervaring met een paar programmeertalen, zoals:</p>
           <ul className="skills">

@@ -15,7 +15,7 @@ export default function BlogPost({ post }) {
         {post.title}
       </button>
       <p ref={bodyRef} style={style}>
-        {post.content}
+        {post.description}
       </p>
     </li>
   );

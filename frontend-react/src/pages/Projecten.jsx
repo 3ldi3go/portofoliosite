@@ -1,17 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from '../components/Header.jsx';
 import NavBar from '../components/NavBar.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import projects from '../data/projects.js';
+import { getAlleProjecten } from '../services/projectApi.js';
 import '../css/projecten.css';
 
 export default function Projecten() {
   const [sorted, setSorted] = useState(false);
 
-  const list = useMemo(
-    () => (sorted ? [...projects].sort((a, b) => a.title.localeCompare(b.title, 'nl')) : projects),
-    [sorted]
-  );
+  const [projects, setProjects] = useState([]);
+  useEffect(() => {
+    getAlleProjecten().then((data) => setProjects(data));
+  }, []);
+
+  const shown = useMemo(() => {
+    return sorted
+      ? [...projects].sort((a, b) => a.title.localeCompare(b.title))
+      : projects;
+  }, [projects, sorted]);
 
   return (
     <div className="page-projecten">
@@ -24,7 +30,8 @@ export default function Projecten() {
           {sorted ? 'Originele volgorde' : 'Op alfabetische volgorde'}
         </button>
         <ul id="projecten">
-          {list.map((p) => (
+          {}
+          {shown.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
         </ul>

@@ -1,6 +1,6 @@
 const REFERENCES = [
-  { href: 'https://github.com/3ldi3go', img: 'frontend-react/img/github.png', alt: 'GitHub Profile' },
-  { href: 'https://www.linkedin.com/in/diego-van-hagen-594b29432/', img: 'frontend-react/img/linkedin.png', alt: 'LinkedIn Profile' },
+  { href: 'https://github.com/3ldi3go', img: '/public/img/github.png', alt: 'GitHub Profile' },
+  { href: 'https://www.linkedin.com/in/diego-van-hagen-594b29432/', img: '/public/img/linkedin.png', alt: 'LinkedIn Profile' },
 ];
 
 export default function ReferenceLinks() {

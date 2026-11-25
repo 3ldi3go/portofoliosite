@@ -70,19 +70,19 @@ li img{
 }
 .belangrijk .wieBenIk{
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("../../img/whoami.jpg");
+    url("../../public/img/whoami.jpg");
     background-size:cover;
     background-position:center;
 }
 .belangrijk .projecten{
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("../../img/html-example.jpg");
+    url("../../public/img/html-example.jpg");
     background-size:cover;
     background-position:center;
 }
 .belangrijk .blog{
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("../../img/blog.jpg");
+    url("../../public/img/blog.jpg");
     background-size:cover;
     background-position:center;
 }
