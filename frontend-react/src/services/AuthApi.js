@@ -1,4 +1,3 @@
-
 async function leesBody(response) {
   const tekst = await response.text();
   try {
@@ -8,6 +7,8 @@ async function leesBody(response) {
   }
 }
 
+// Je backend geeft bij fouten een string (login) of een lijst met
+// { code, description } (register). Dit maakt daar leesbare tekst van.
 function foutTekst(data) {
   if (Array.isArray(data)) {
     return data.map((e) => e.description).join(' ');
@@ -21,7 +22,7 @@ async function post(pad, body) {
   const response = await fetch(pad, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    credentials: 'include', // nodig zodat de login-cookie wordt opgeslagen en meegestuurd
+    credentials: 'include', 
     body: JSON.stringify(body),
   });
 
@@ -36,4 +37,14 @@ export function registreer(email, password) {
 
 export function login(email, password) {
   return post('/api/login', { email, password });
+}
+
+export async function getMe() {
+  const response = await fetch('/api/me', { credentials: 'include' });
+  if (!response.ok) throw new Error('Kon gebruiker niet ophalen.');
+  return response.json(); // { ingelogd: false } of { ingelogd: true, email, roles: [...] }
+}
+
+export function logout() {
+  return post('/api/logout', {});
 }

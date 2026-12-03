@@ -4,6 +4,7 @@ import Header from '../components/Header.jsx';
 import NavBar from '../components/NavBar.jsx';
 import { login } from '../services/authApi.js';
 import '../css/auth.css';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -11,6 +12,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const { refresh } = useAuth();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -18,6 +20,7 @@ export default function Login() {
     setLoading(true);
     try {
       await login(email, password);
+      await refresh(); // haalt de ingelogde gebruiker op en slaat die op in de context
       navigate('/');
     } catch (err) {
       setError(err.message);

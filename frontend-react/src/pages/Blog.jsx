@@ -24,9 +24,11 @@ export default function Blog() {
 
       <main>
         <ul id="blogPosts">
-          {shown.map((p) => (
-            <BlogPost key={p.id} post={p} />
-          ))}
+          {shown.length > 0 ? (
+            shown.map((p) => <BlogPost key={p.id} post={p} />)
+          ) : (
+            <li>Er zijn geen blogposts ingeladen.</li>
+          )}
         </ul>
       </main>
     </div>

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 public static class LoginEndpoint
 {
@@ -22,6 +23,28 @@ public static class LoginEndpoint
             }
 
             return Results.Ok("User logged in successfully.");
+        });
+
+        app.MapGet("/me", (ClaimsPrincipal user) =>
+        {
+            if (user.Identity?.IsAuthenticated != true)
+            {
+                return Results.Ok(new { ingelogd = false });
+            }
+
+            return Results.Ok(new
+        
+            {
+            ingelogd = true,
+            email = user.Identity.Name,
+            roles = user.FindAll(ClaimTypes.Role).Select(r => r.Value).ToArray()
+            });
+        });
+
+        app.MapPost("/logout", async (SignInManager<User> signInManager) =>
+        {
+            await signInManager.SignOutAsync();
+            return Results.Ok();
         });
     }
 }
