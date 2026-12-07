@@ -34,7 +34,7 @@ export default function Blog() {
       async function laad() {
       try {
         setLoadError('');
-        setProjects(await getAlleProjecten());
+        setPosts(await getAllePosts());
       } catch (err) {
         setLoadError(err.message);
       } finally {
@@ -43,10 +43,10 @@ export default function Blog() {
       }
   
       laad();
-      return () => {reload && setReload(0)}; // cleanup function to reset reload state when component unmounts
-    }, [reload]); // reload is een dependency, zodat we de lijst opnieuw kunnen laden na een wijziging
+    return () => {reload && setReload(0)}; // cleanup function to reset reload state when component unmounts
+  }, [reload]); // reload is een dependency, zodat we de lijst opnieuw kunnen laden na een wijziging
 
-    const shown = useMemo(
+  const shown = useMemo(
   () => [...posts].sort((a, b) => a.title.localeCompare(b.title)),
   [posts]
   );

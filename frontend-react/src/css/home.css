@@ -31,6 +31,10 @@
     object-fit: contain; 
 
 }
+.references img[src*="linkedin" i],
+.references a[href*="linkedin" i] img {
+    transform: scale(1.6);
+}
 ul{
     display:flex;
     background-color:#e3f2fd;
