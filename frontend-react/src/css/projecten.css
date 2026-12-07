@@ -1,114 +1,225 @@
-.page-projecten {
-*{box-sizing:border-box;}
-main{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    text-align:left;
-    font-size: 1rem;
-}
-h2{text-align:left;
-    font-size: 1.5rem;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    margin-left:100px;
-}
-li{
-    display:flex;
-    background-color: #e3f2fd;
-    max-width:80%;
-    height:200px;
-    text-align:left;
-    list-style-position:inside;
-    list-style-type:none;
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 10px;
-    transition: all 2s;
-    justify-content:space-between;
-}
-li p{
-    padding-left: 20px;
-    padding-right: 20px;
-}
-li img{ 
-    max-width: 200px;
-    height: auto;
-    margin-left:0px;
-    border-radius: 10px;
-}
-li:hover{
-    max-width: 83%;
-    height: 250px;
-    font-size: 1.2rem;
-}
-button{
-    background-color: #0d47a1;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    border-radius: 10px;
-    margin-left: 100px;
-}
-button:hover{
-    background-color: #093370;
-    color:rgb(133, 255, 255);
-}
-@media (max-width: 950px){
-li{
-    flex-direction:column;
-    width:80%;
-    height:auto;
-    justify-content:center;
-}
-}
-@media (max-width: 600px){
-ul{
-        width:95%;
-        height:auto;
-    }
-li{
-        width:100%;
-        height:auto;
-        justify-content:center;
-    }
-li img{
-        max-width: 150px;
-        height: auto;
-        margin-top:0px;
-    }
-li:hover{
-        max-width: 100%;     
-        height: auto;      
-        font-size: 1.05rem;   
-        background-color:#dbe9f5; 
-        transform: scale(1.02); 
-        transition: all 2s ease;
-    }
-}
-@media(max-width:505px){
-button{
-        margin-left:0px;
-    }
-h2{
-        margin-left:0px;
-    }
-}
-@media (max-width: 400px){
-li{
-        width:100%;
-        height:auto;
-        justify-content:center;
-    }
-li img{
-        max-width: 125px;
-        max-height:125px;
-        height: auto;
-        margin-top:0px;
-    }
+
+.page-projecten * {
+  box-sizing: border-box;
 }
 
+.page-projecten main {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.page-projecten h2 {
+  text-align: left;
+  font-size: 1.5rem;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  margin-left: 100px;
+}
+
+/* ---------- Kaart (positie, breedte en animatie zoals voorheen) ---------- */
+.page-projecten li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #e3f2fd;
+  max-width: 80%;
+  min-height: 200px; /* was height: 200px, zodat de afbeelding niet uit de kaart steekt */
+  text-align: left;
+  list-style-position: inside;
+  list-style-type: none;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* zelfde schaduw als de blogkaarten */
+  transition: all 2s;
+}
+
+.page-projecten li:hover {
+  max-width: 83%;
+  min-height: 250px;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* tekstblok: dezelfde afstanden als de oude <p> met padding */
+.page-projecten .project-inhoud {
+  flex: 1;
+  min-width: 0;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* em, zodat de titel meegroeit met de hover-animatie */
+.page-projecten .project-inhoud h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.page-projecten .project-inhoud p {
+  margin: 0;
+}
+
+.page-projecten li img {
+  flex: none;
+  max-width: 200px;
+  max-height: 200px; /* de afbeelding bepaalde de hoogte van de kaart; zo blijft er minder wit onder de tekst */
+  width: auto;
+  height: auto;
+  margin-left: 0px;
+  border-radius: 10px;
+}
+
+/* ---------- Bewerken en Verwijderen (zelfde stijl als bij de blog) ---------- */
+.page-projecten .project-acties {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.page-projecten .project-acties button {
+  padding: 6px 12px;
+  border: 2px solid #0d47a1;
+  border-radius: 6px;
+  background: #fff;
+  color: #0d47a1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-projecten .project-acties button:hover {
+  background: #0d47a1;
+  color: #fff;
+}
+
+.page-projecten .project-acties .actie-verwijder {
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
+
+.page-projecten .project-acties .actie-verwijder:hover {
+  background: #b71c1c;
+  color: #fff;
+}
+
+/* ---------- Knoppen bovenaan (positie en vorm zoals voorheen) ---------- */
+.page-projecten #alfabet,
+.page-projecten #aanpassen {
+  background-color: #0d47a1;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-family: inherit; /* Franklin Gothic, net als de knoppen op de blog */
+  font-size: 16px;
+  margin: 4px 2px;
+  border-radius: 10px;
+  margin-left: 100px;
+  cursor: pointer;
+}
+
+/* sorteerknop: de oude hover met lichtblauwe tekst */
+.page-projecten #alfabet:hover {
+  background-color: #093370;
+  color: rgb(133, 255, 255);
+}
+
+/* project toevoegen: zelfde hover als "Nieuwe blogpost" */
+.page-projecten #aanpassen:hover {
+  background-color: #08306b;
+  color: #fff;
+}
+
+/* ---------- Meldingen ---------- */
+.page-projecten main > p[role='alert'] {
+  margin-left: 100px;
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+/* ---------- Toetsenbord-focus ---------- */
+.page-projecten li button:focus-visible,
+.page-projecten #aanpassen:focus-visible,
+.page-projecten #alfabet:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive (zoals in je oude CSS) ---------- */
+@media (max-width: 950px) {
+  .page-projecten li {
+    flex-direction: column;
+    width: 80%;
+    min-height: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-projecten ul {
+    width: 95%;
+    height: auto;
+  }
+
+  .page-projecten li {
+    width: 100%;
+    min-height: 0;
+    justify-content: center;
+  }
+
+  .page-projecten li img {
+    max-width: 150px;
+    height: auto;
+    margin-top: 0px;
+  }
+
+  .page-projecten li:hover {
+    max-width: 100%;
+    min-height: 0;
+    font-size: 1.05rem;
+    background-color: #dbe9f5;
+    transform: scale(1.02);
+    transition: all 2s ease;
+  }
+}
+
+@media (max-width: 505px) {
+  .page-projecten #alfabet,
+  .page-projecten #aanpassen {
+    margin-left: 0px;
+  }
+
+  .page-projecten h2,
+  .page-projecten main > p[role='alert'] {
+    margin-left: 0px;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-projecten li {
+    width: 100%;
+    min-height: 0;
+    justify-content: center;
+  }
+
+  .page-projecten li img {
+    max-width: 125px;
+    max-height: 125px;
+    height: auto;
+    margin-top: 0px;
+  }
+}
+
+/* wie animaties uit heeft staan in het systeem, krijgt ze ook niet te zien */
+@media (prefers-reduced-motion: reduce) {
+  .page-projecten li,
+  .page-projecten li:hover,
+  .page-projecten button {
+    transition: none;
+    transform: none;
+  }
 }

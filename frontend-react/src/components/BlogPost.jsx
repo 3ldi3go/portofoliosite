@@ -20,8 +20,8 @@ export default function BlogPost({ post, onEdit, onDelete }) {
 
       {(onEdit || onDelete) && (
         <div className="blogpost-acties">
-          {onEdit && (<button type="button" onClick={() => onEdit(post)}>Bewerken</button>)}
-          {onDelete && (<button type="button" onClick={() => onDelete(post)}>Verwijderen</button>)}
+          {onEdit && (<button type="button" className="actie-bewerken" onClick={() => onEdit(post)}>Bewerken</button>)}
+          {onDelete && (<button type="button" className="actie-verwijder" onClick={() => onDelete(post)}>Verwijderen</button>)}
         </div>
       )}
     </li>
