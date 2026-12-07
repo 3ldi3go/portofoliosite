@@ -26,20 +26,25 @@ export default function Blog() {
   //modal is of null of create, edit of delete
   const [modal, setModal] = useState(null);
 
-  async function laad() {
-    try {
-      setLoadError('');
-      setPosts(await getAllePosts());
-    } catch (err) {
-      setLoadError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
+    //poging voor een betere useeffect
+    const [reload, setReload] = useState(0);
+  
     useEffect(() => {
+  
+      async function laad() {
+      try {
+        setLoadError('');
+        setProjects(await getAlleProjecten());
+      } catch (err) {
+        setLoadError(err.message);
+      } finally {
+        setLoading(false);
+      }
+      }
+  
       laad();
-    }, []); 
+      return () => {reload && setReload(0)}; // cleanup function to reset reload state when component unmounts
+    }, [reload]); // reload is een dependency, zodat we de lijst opnieuw kunnen laden na een wijziging
 
     const shown = useMemo(
   () => [...posts].sort((a, b) => a.title.localeCompare(b.title)),
@@ -51,7 +56,7 @@ export default function Blog() {
     else if (modal.mode === 'edit') await wijzigPost(modal.post.id, values);
     else await verwijderPost(modal.post.id);
 
-    await laad(); // lijst opnieuw ophalen, dus je ziet meteen het resultaat uit de database
+    await setReload((r) => r + 1); // trigger a re-render and a new fetch
   }
 
   const modalTitel = { create: 'Nieuwe blogpost', edit: 'Bewerk blogpost', delete: 'Verwijder blogpost' };

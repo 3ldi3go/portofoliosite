@@ -30,7 +30,12 @@ export default function Projecten() {
   // modal is null (gesloten) of { mode: 'create' | 'edit' | 'delete', project }
   const [modal, setModal] = useState(null);
 
-  async function laad() {
+  //poging voor een betere useeffect
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+
+    async function laad() {
     try {
       setLoadError('');
       setProjects(await getAlleProjecten());
@@ -39,11 +44,11 @@ export default function Projecten() {
     } finally {
       setLoading(false);
     }
-  }
+    }
 
-  useEffect(() => {
     laad();
-  }, []);
+    return () => {reload && setReload(0)}; // cleanup function to reset reload state when component unmounts
+  }, [reload]); // reload is een dependency, zodat we de lijst opnieuw kunnen laden na een wijziging
 
   const shown = useMemo(() => {
     return sorted
@@ -56,7 +61,7 @@ export default function Projecten() {
     else if (modal.mode === 'edit') await wijzigProject(modal.project.id, values);
     else await verwijderProject(modal.project.id);
 
-    await laad(); // lijst opnieuw ophalen, dus je ziet meteen het resultaat uit de database
+    await setReload((r) => r + 1); // trigger a re-render and a new fetch
   }
 
   const modalTitel = {
