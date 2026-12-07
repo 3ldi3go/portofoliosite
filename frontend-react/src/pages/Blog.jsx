@@ -2,35 +2,100 @@ import { useEffect, useState, useMemo } from 'react';
 import Header from '../components/Header.jsx';
 import NavBar from '../components/NavBar.jsx';
 import BlogPost from '../components/BlogPost.jsx';
-import { getAllePosts } from '../services/postsApi.js';
+import FormModal from '../components/FormModal.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import { 
+  getAllePosts,
+  maakPost,  
+  wijzigPost,
+  verwijderPost
+} from '../services/postsApi.js';
 import '../css/blog.css';
 
-export default function Blog() {
+const POST_VELDEN = [
+  { name: 'title', label: 'Titel', type: 'text', required: true },
+  { name: 'description', label: 'Beschrijving', type: 'textarea', required: true },
+  { name: 'date', label: 'Datum', type: 'date', required: true },
+];
 
-    const [posts, setPosts] = useState([]);
+export default function Blog() {
+  const { kanBewerken } = useAuth();
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  //modal is of null of create, edit of delete
+  const [modal, setModal] = useState(null);
+
+  async function laad() {
+    try {
+      setLoadError('');
+      setPosts(await getAllePosts());
+    } catch (err) {
+      setLoadError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
     useEffect(() => {
-      getAllePosts().then((data) => setPosts(data));
+      laad();
     }, []); 
 
     const shown = useMemo(
   () => [...posts].sort((a, b) => a.title.localeCompare(b.title)),
   [posts]
-);
+  );
+
+  async function handleSubmit(values) {
+    if (modal.mode === 'create') await maakPost(values);
+    else if (modal.mode === 'edit') await wijzigPost(modal.post.id, values);
+    else await verwijderPost(modal.post.id);
+
+    await laad(); // lijst opnieuw ophalen, dus je ziet meteen het resultaat uit de database
+  }
+
+  const modalTitel = { create: 'Nieuwe blogpost', edit: 'Bewerk blogpost', delete: 'Verwijder blogpost' };
 
   return (
     <div className="page-blog">
-      <Header title="Welkom op mijn eigen Blog" />
+      <Header title="Welkom op de eigen Blog" />
       <NavBar />
 
       <main>
+        {kanBewerken && (
+          <button id="aanpassen" type="button" onClick={() => setModal({ mode: 'create' })}>
+            Nieuwe blogpost
+          </button>
+        )}
+        
+        {loading && <p>Blogposts worden ingeladen...</p>}
+        {loadError && <p role="alert">Posts laden is mislukt</p>}
+
         <ul id="blogPosts">
-          {shown.length > 0 ? (
-            shown.map((p) => <BlogPost key={p.id} post={p} />)
-          ) : (
-            <li>Er zijn geen blogposts ingeladen.</li>
-          )}
+          {!loading && !loadError && shown.length === 0 && (
+            <li>Er zijn geen posts ingeladen</li>)}
+          {shown.map((p) => (
+          <BlogPost 
+            key={p.id} 
+            post={p}
+            onEdit={kanBewerken ? (post) => setModal({mode: 'edit', post}) : undefined}
+            onDelete={kanBewerken ? (post) => setModal({mode: 'delete', post}) : undefined}
+             />
+            ))}
+           
         </ul>
       </main>
+
+      {modal && (
+        <FormModal
+        mode={modal.mode}
+        title={modalTitel[modal.mode]}
+        fields={POST_VELDEN}
+        initial={modal.post}
+        onSubmit={handleSubmit}
+        onClose={() => setModal(null)}
+        />
+      )}
     </div>
   );
 }

@@ -1,42 +1,164 @@
-.page-blog {
-*{box-sizing:border-box;}
-ul{
-    list-style:none;
-    padding:0;
-    margin:0;
-}
-ul li{
-    width:80%;
-    margin:20px auto;
-}
-ul button{
-    display:block;
-    width:100%;
-    background-color:#e3f2fd;
-    border:none;
-    padding:20px;
-    border-radius:10px 10px 0 0; 
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size:1rem;
-    text-align:left;
-    cursor:pointer;
-}
-ul p{
-    background-color:#e3f2fd;
-    padding: 0 18px;
-    margin:0; 
-    border-radius:0 0 10px 10px; 
-    
-    overflow:hidden;
-    max-height:0;
-    transition: max-height 0.3s ease;
-}
-@media (max-width: 600px){
-.box{
-        width:80%;
-        height:auto;
-        justify-content:center;
-    }
+/* Vervangt src/css/blog.css */
+
+.page-blog * {
+  box-sizing: border-box;
 }
 
+.page-blog main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ---------- Knop "Nieuwe blogpost" ---------- */
+.page-blog #aanpassen {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #0d47a1;
+  color: #fff;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.page-blog #aanpassen:hover {
+  background-color: #08306b;
+}
+
+.page-blog main > p[role='alert'] {
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+/* ---------- Lijst en kaarten ---------- */
+.page-blog #blogPosts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-blog #blogPosts > li {
+  position: relative;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #e3f2fd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Accordion-knop (titel) ---------- */
+.page-blog #blogPosts > li > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.page-blog #blogPosts > li > button:hover {
+  background-color: rgba(13, 71, 161, 0.08);
+}
+
+/* pijltje: wijst naar rechts als dicht, naar beneden als open */
+.page-blog #blogPosts > li > button::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 14px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.page-blog #blogPosts > li > button[aria-expanded='true']::before {
+  transform: rotate(45deg);
+}
+
+/* ---------- Tekst die open- en dichtklapt ---------- */
+.page-blog #blogPosts > li > p {
+  margin: 0;
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  line-height: 1.5;
+}
+
+/* ---------- Bewerken en Verwijderen ---------- */
+/* rechts in de titelbalk; de titelknop krijgt extra ruimte zodat tekst er niet onder valt */
+.page-blog #blogPosts > li:has(.blogpost-acties) > button {
+  padding-right: 230px;
+}
+
+.page-blog .blogpost-acties {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.page-blog .blogpost-acties button {
+  padding: 6px 12px;
+  border: 2px solid #0d47a1;
+  border-radius: 6px;
+  background: #fff;
+  color: #0d47a1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-blog .blogpost-acties button:hover {
+  background: #0d47a1;
+  color: #fff;
+}
+
+.page-blog .blogpost-acties .actie-verwijder {
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
+
+.page-blog .blogpost-acties .actie-verwijder:hover {
+  background: #b71c1c;
+  color: #fff;
+}
+
+/* ---------- Toetsenbord-focus ---------- */
+.page-blog #blogPosts button:focus-visible,
+.page-blog #aanpassen:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}
+
+/* ---------- Smalle schermen: knoppen onder de titel ---------- */
+@media (max-width: 600px) {
+  .page-blog #blogPosts > li:has(.blogpost-acties) > button {
+    padding-right: 20px;
+  }
+
+  .page-blog .blogpost-acties {
+    position: static;
+    padding: 0 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-blog #blogPosts * {
+    transition: none !important;
+  }
 }
