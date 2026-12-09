@@ -1,13 +1,13 @@
 using System.Net;
 using Xunit;
-using portofolioBackend;
+using backend;
 using Microsoft.AspNetCore.Mvc.Testing;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace portofolioBackend.Tests;
+namespace backend.Tests;
 public class logintest : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;

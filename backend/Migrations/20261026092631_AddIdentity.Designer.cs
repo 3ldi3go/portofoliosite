@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace portofolioBackend.Migrations
+namespace backend.Migrations
 {
     [DbContext(typeof(portofolioDB))]
     [Migration("20261026092631_AddIdentity")]

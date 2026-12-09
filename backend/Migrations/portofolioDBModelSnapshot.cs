@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace portofolioBackend.Migrations
+namespace backend.Migrations
 {
     [DbContext(typeof(portofolioDB))]
     partial class portofolioDBModelSnapshot : ModelSnapshot

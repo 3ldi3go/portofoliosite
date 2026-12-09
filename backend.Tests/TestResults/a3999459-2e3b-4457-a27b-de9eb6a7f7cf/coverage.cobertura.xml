@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <coverage line-rate="0.20829999999999999" branch-rate="0.7726999999999999" version="1.9" timestamp="1794831363" lines-covered="235" lines-valid="1128" branches-covered="17" branches-valid="22">
   <sources>
-    <source>C:/Users/dpmva/Documents/projects/school/school opdrachten en oefeningen/portofoliosite/portofolioBackend/</source>
+    <source>C:/Users/dpmva/Documents/projects/school/school opdrachten en oefeningen/portofoliosite/backend/</source>
   </sources>
   <packages>
-    <package name="portofolioBackend" line-rate="0.20829999999999999" branch-rate="0.7726999999999999" complexity="67">
+    <package name="backend" line-rate="0.20829999999999999" branch-rate="0.7726999999999999" complexity="67">
       <classes>
         <class name="DbSeeder/&lt;SeedAsync&gt;d__0" filename="data/dbSeeder.cs" line-rate="0.8636" branch-rate="0.75" complexity="4">
           <methods>
@@ -800,7 +800,7 @@
             <line number="55" hits="10" branch="False" />
           </lines>
         </class>
-        <class name="portofolioBackend.Migrations.IntialCreate" filename="Migrations/20261011104831_IntialCreate.cs" line-rate="0" branch-rate="1" complexity="2">
+        <class name="backend.Migrations.IntialCreate" filename="Migrations/20261011104831_IntialCreate.cs" line-rate="0" branch-rate="1" complexity="2">
           <methods>
             <method name="Up" signature="(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -890,7 +890,7 @@
             <line number="55" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="portofolioBackend.Migrations.IntialCreate" filename="Migrations/20261011104831_IntialCreate.Designer.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="backend.Migrations.IntialCreate" filename="Migrations/20261011104831_IntialCreate.Designer.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name="BuildTargetModel" signature="(Microsoft.EntityFrameworkCore.ModelBuilder)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -1024,7 +1024,7 @@
             <line number="84" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="portofolioBackend.Migrations.AddIdentity" filename="Migrations/20261026092631_AddIdentity.cs" line-rate="0" branch-rate="1" complexity="2">
+        <class name="backend.Migrations.AddIdentity" filename="Migrations/20261026092631_AddIdentity.cs" line-rate="0" branch-rate="1" complexity="2">
           <methods>
             <method name="Up" signature="(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -1412,7 +1412,7 @@
             <line number="222" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="portofolioBackend.Migrations.AddIdentity" filename="Migrations/20261026092631_AddIdentity.Designer.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="backend.Migrations.AddIdentity" filename="Migrations/20261026092631_AddIdentity.Designer.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name="BuildTargetModel" signature="(Microsoft.EntityFrameworkCore.ModelBuilder)" line-rate="0" branch-rate="1" complexity="1">
               <lines>
@@ -2022,7 +2022,7 @@
             <line number="335" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="portofolioBackend.Migrations.portofolioDBModelSnapshot" filename="Migrations/portofolioDBModelSnapshot.cs" line-rate="0" branch-rate="1" complexity="1">
+        <class name="backend.Migrations.portofolioDBModelSnapshot" filename="Migrations/portofolioDBModelSnapshot.cs" line-rate="0" branch-rate="1" complexity="1">
           <methods>
             <method name="BuildModel" signature="(Microsoft.EntityFrameworkCore.ModelBuilder)" line-rate="0" branch-rate="1" complexity="1">
               <lines>

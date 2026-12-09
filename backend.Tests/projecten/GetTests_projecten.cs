@@ -1,11 +1,11 @@
 ﻿using System.Net;
 using Xunit;
-using portofolioBackend;
+using backend;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace portofolioBackend.Tests;
+namespace backend.Tests;
 
 public class GetTests_projecten : IClassFixture<WebApplicationFactory<Program>>
 {

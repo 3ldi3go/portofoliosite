@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace portofolioBackend.Migrations
+namespace backend.Migrations
 {
     [DbContext(typeof(portofolioDB))]
     [Migration("20261011104831_IntialCreate")]
