@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import AuthLinks from './AuthLinks.jsx';
 
 const LINKS = [
   { to: '/', className: 'home', label: 'Terug naar Home' },
@@ -12,6 +13,8 @@ const LINKS = [
  * Main navigation.
  * - variant "home": the bar used on the home page (class "basic", no "Terug naar Home" link)
  * - default: the bar on the other pages (hides the link to the current page, like the original HTML)
+ *
+ * Links aan de linkerkant staan de inlog-links (AuthLinks), in het midden de gewone navigatie.
  */
 export default function NavBar({ variant }) {
   const { pathname } = useLocation();
@@ -20,11 +23,16 @@ export default function NavBar({ variant }) {
 
   return (
     <nav className="navbar">
-      {links.map((l) => (
-        <Link key={l.to} to={l.to} className={l.className}>
-          {l.label}
-        </Link>
-      ))}
+      <div className="navbar-auth">
+        <AuthLinks />
+      </div>
+      <div className="navbar-links">
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} className={l.className}>
+            {l.label}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

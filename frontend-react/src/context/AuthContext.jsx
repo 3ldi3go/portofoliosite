@@ -1,4 +1,3 @@
-
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { getMe, logout as logoutApi } from '../services/authApi.js';
 
@@ -28,10 +27,12 @@ export function AuthProvider({ children }) {
   const logout = useCallback(async () => {
     try {
       await logoutApi();
-    } finally {
       setUser(null);
+    } catch (err) {
+      await refresh(); // uitloggen mislukt: haal de echte status opnieuw op
+      throw err;
     }
-  }, []);
+  }, [refresh]);
 
   const value = useMemo(() => {
     const roles = user?.roles ?? [];
