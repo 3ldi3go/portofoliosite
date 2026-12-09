@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Header from '../components/Header.jsx';
 import NavBar from '../components/NavBar.jsx';
-import { login } from '../services/authApi.js';
+import { login } from '../services/AuthApi.js';
 import '../css/auth.css';
 import { useAuth } from '../context/AuthContext.jsx';
 

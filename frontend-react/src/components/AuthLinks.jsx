@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import '../css/authlinks.css';
+import '../css/AuthLinks.css';
 
 // Links die in je NavBar horen: Inloggen/Registreren als je bent uitgelogd, Uitloggen als je bent ingelogd.
 // Het zijn gewone <Link>'s, dus ze krijgen automatisch dezelfde stijl als de andere navbar-links.

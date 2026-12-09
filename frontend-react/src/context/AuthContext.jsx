@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getMe, logout as logoutApi } from '../services/authApi.js';
+import { getMe, logout as logoutApi } from '../services/AuthApi.js';
 
 const AuthContext = createContext(null);
 
