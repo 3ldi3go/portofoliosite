@@ -82,7 +82,17 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
         var scope = _factory.Services.CreateScope();
 
         var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
-        var project = db.Projecten.FirstOrDefault();
+        var project = new Projecten
+        {
+            title = "Test Project",
+            description = "Test Beschrijving",
+            image = "https://test.com/",
+            link = "https://test.com/image.jpg",
+            date = "2000-01-01"
+        };
+
+        db.Projecten.Add(project);
+        await db.SaveChangesAsync();
 
         Assert.NotNull(project); //safety precaution
 
@@ -108,11 +118,11 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
             var response = await client.PutAsJsonAsync($"/projecten/{projectId}",
                 new ProjectenUpdateDto
                 {
-                    title = "Test Project",
-                    description = "Test Beschrijving",
-                    image = "https://test.com/",
-                    link = "https://test.com/image.jpg",
-                    date = "2000-01-03"
+                    title = "Test Project1",
+                    description = "Test Beschrijving1",
+                    image = "https://test1.com/",
+                    link = "https://test1.com/image.jpg",
+                    date = "2000-11-03"
                 });
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);

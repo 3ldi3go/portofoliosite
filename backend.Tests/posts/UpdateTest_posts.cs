@@ -74,7 +74,14 @@ public class UpdateTest_posts : IClassFixture<WebApplicationFactory<Program>>
         var scope = _factory.Services.CreateScope();
 
         var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
-        var post = db.Posts.FirstOrDefault();
+        var post = new Posts
+        {
+            title = "Test Post",
+            description = "Test",
+            date = "2026-01-01"
+        };  
+        await db.Posts.AddAsync(post);
+        await db.SaveChangesAsync();
 
         var postId = post?.id;
         var originalTitle = post?.title;

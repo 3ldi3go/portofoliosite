@@ -64,8 +64,15 @@ public class DeleteTests_posts : IClassFixture<WebApplicationFactory<Program>>
         var scope = _factory.Services.CreateScope();
 
         var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
-        var post = db.Posts.FirstOrDefault();
+        var post = new Posts
+        {
+            title = "Test Post",
+            description = "Test",
+            date = "2026-01-01"
+        };
 
+        db.Posts.Add(post);
+        await db.SaveChangesAsync();
         var postId = post?.id;
 
         var user = await TemporaryUser.CreateTemporaryAdmin(scope.ServiceProvider.GetRequiredService<UserManager<User>>(), "Admin");

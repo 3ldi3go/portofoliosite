@@ -64,7 +64,16 @@ public class DeleteTests_projecten : IClassFixture<WebApplicationFactory<Program
         var scope = _factory.Services.CreateScope();
 
         var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
-        var project = db.Projecten.FirstOrDefault();
+        var project = new Projecten
+        {
+            title = "Test Project",
+            description = "Test Beschrijving",
+            image = "https://test.com/",
+            link = "https://test.com/image.jpg",
+            date = "2000-01-01"
+        };
+        db.Projecten.Add(project);
+        await db.SaveChangesAsync();
 
         Assert.NotNull(project); //safety precaution
 
