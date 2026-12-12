@@ -1,0 +1,22 @@
+name: Portfolio Backend Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - run: dotnet restore backend.sln
+
+      - run: dotnet build backend.sln --configuration Release --no-restore
+
+      - run: dotnet test backend.sln --configuration Release --no-build
