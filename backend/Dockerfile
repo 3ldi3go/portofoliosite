@@ -8,5 +8,6 @@ RUN dotnet publish backend.csproj \
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:8080
 COPY --from=build /out .
 ENTRYPOINT ["dotnet", "backend.dll"]
