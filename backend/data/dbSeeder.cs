@@ -34,8 +34,8 @@ public static class DbSeeder
 
         var email = adminSection["Email"];
         var password = adminSection["Password"];
-        if (!string.IsNullOrWhiteSpace(email) &&
-        !string.IsNullOrWhiteSpace(password))   
+        if (string.IsNullOrWhiteSpace(email) &&
+        string.IsNullOrWhiteSpace(password))   
         {
             return;
         }
