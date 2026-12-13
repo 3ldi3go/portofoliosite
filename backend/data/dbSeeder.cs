@@ -6,19 +6,19 @@ public static class DbSeeder
     {
         await using var scope = services.CreateAsyncScope();
 
-        var context = scope.ServiceProvider
-        .GetRequiredService<portofolioDB>();
-
         var userManager = scope.ServiceProvider
-        .GetRequiredService<UserManager<User>>();
+            .GetRequiredService<UserManager<User>>();
 
         var roleManager = scope.ServiceProvider
-        .GetRequiredService<RoleManager<IdentityRole>>();
+            .GetRequiredService<RoleManager<IdentityRole>>();
 
-       string[] roles =
+        var configuration = scope.ServiceProvider
+            .GetRequiredService<IConfiguration>();
+
+        string[] roles =
         {
             "Gast",
-            "Editor",   
+            "Editor",
             "Admin"
         };
 
@@ -29,6 +29,37 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
             }
         }
-    }
 
+        var adminSection = configuration.GetSection("Admin");
+
+        var email = adminSection["Email"];
+        var username = adminSection["Username"];
+        var password = adminSection["Password"];
+
+        var adminUser = await userManager.FindByEmailAsync(email);
+
+        if (adminUser == null)
+        {
+            adminUser = new User
+            {
+                UserName = username,
+                Email = email,
+                EmailConfirmed = true
+            };
+
+            var result = await userManager.CreateAsync(adminUser, password);
+
+            if (result.Succeeded)
+            {
+                await userManager.AddToRoleAsync(adminUser, "Admin");
+            }
+            else
+            {
+                foreach (var error in result.Errors)
+                {
+                    Console.WriteLine(error.Description);
+                }
+            }
+        }
+    }
 }
