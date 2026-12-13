@@ -33,7 +33,6 @@ public static class DbSeeder
         var adminSection = configuration.GetSection("Admin");
 
         var email = adminSection["Email"];
-        var username = adminSection["Username"];
         var password = adminSection["Password"];
 
         var adminUser = await userManager.FindByEmailAsync(email);
@@ -42,7 +41,7 @@ public static class DbSeeder
         {
             adminUser = new User
             {
-                UserName = username,
+                UserName = email,
                 Email = email,
                 EmailConfirmed = true
             };
