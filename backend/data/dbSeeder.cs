@@ -29,11 +29,16 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
             }
         }
-
+        
         var adminSection = configuration.GetSection("Admin");
 
         var email = adminSection["Email"];
         var password = adminSection["Password"];
+        if (!string.IsNullOrWhiteSpace(email) &&
+        !string.IsNullOrWhiteSpace(password))   
+        {
+            return;
+        }
 
         var adminUser = await userManager.FindByEmailAsync(email);
 
