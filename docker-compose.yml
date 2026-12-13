@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     environment:
-      ConnectionStrings__portofolioDB: "Host=db;Port=5432;Database=portofoliowebsite;Username=postgres;Password=${POSTGRES_PASSWORD}"
+      ConnectionStrings__portofolioDB: "Host=db;Port=5432;Database=portofoliowebsite;Username=postgres;Password=${DB_PASSWORD}"
     depends_on:
       db:
         condition: service_healthy
@@ -23,7 +23,7 @@ services:
     environment:
       POSTGRES_DB: portofoliowebsite
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - website-data:/var/lib/postgresql
     ports:
