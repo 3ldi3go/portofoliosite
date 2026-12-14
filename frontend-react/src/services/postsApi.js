@@ -1,3 +1,5 @@
+import { getCsrfToken } from './AuthApi';
+
 async function leesBody(response){
     const tekst = await response.text();
     if (!tekst) return null;
@@ -16,17 +18,31 @@ function foutBericht(status){
     return `Er ging iets mis (status ${status}).`;
 }
 
-async function vraag(pad, opties = {}){
-    const response = await fetch(pad, {
-        credentials: 'include', // stuurt de login-cookie mee
-        ...opties,
-    });
-    if (!response.ok){
-        const error = new Error(foutBericht(response.status));
-        error.status = response.status;
-        throw error;
-    }
-    return leesBody(response); // PUT geeft 204 zonder body, dan is dit null
+async function vraag(pad, opties = {}) {
+
+  const method = opties.method?.toUpperCase();
+
+  if (['POST', 'PUT', 'DELETE'].includes(method)) {
+    const token = await getCsrfToken();
+
+    opties.headers = {
+      ...opties.headers,
+      'X-CSRF-TOKEN': token,
+    };
+  }
+
+  const response = await fetch(pad, {
+    credentials: 'include',
+    ...opties,
+  });
+
+  if (!response.ok) {
+    const error = new Error(foutBericht(response.status));
+    error.status = response.status;
+    throw error;
+  }
+
+  return leesBody(response);
 }
 
 function metBody(method, data){

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Antiforgery;
 
 public static class PostEndpoints
 {
@@ -15,8 +16,9 @@ public static class PostEndpoints
                 : Results.NotFound());
 
         // POST 
-        app.MapPost("/posts", async (PostCreateDto dto, portofolioDB db) =>
+        app.MapPost("/posts", async (HttpContext context, IAntiforgery antiforgery, PostCreateDto dto, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             var post = new Posts
             {
                 title = dto.title,
@@ -31,8 +33,9 @@ public static class PostEndpoints
         }).RequireAuthorization("CanEdit");
 
         // PUT 
-        app.MapPut("/posts/{id}", async (int id, PostUpdateDto dto, portofolioDB db) =>
+        app.MapPut("/posts/{id}", async (HttpContext context, IAntiforgery antiforgery, int id, PostUpdateDto dto, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             var post = await db.Posts.FindAsync(id);
 
             if (post is null) return Results.NotFound();
@@ -47,8 +50,9 @@ public static class PostEndpoints
         }).RequireAuthorization("CanEdit");
 
         // DELETE 
-        app.MapDelete("/posts/{id}", async (int id, portofolioDB db) =>
+        app.MapDelete("/posts/{id}", async (HttpContext context, IAntiforgery antiforgery, int id, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             if (await db.Posts.FindAsync(id) is Posts post)
             {
                 db.Posts.Remove(post);

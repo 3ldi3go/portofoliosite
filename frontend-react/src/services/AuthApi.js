@@ -48,3 +48,16 @@ export async function getMe() {
 export function logout() {
   return post('/api/logout', {});
 }
+
+export async function getCsrfToken() {
+  const response = await fetch('/api/security/csrf-token', {
+    credentials: 'include',
+    cache: 'no-store'
+  });
+
+  if (!response.ok)
+    throw new Error('Kon CSRF-token niet ophalen.');
+
+  const data = await response.json();
+  return data.token;
+}

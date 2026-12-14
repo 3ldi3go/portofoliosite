@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Antiforgery;
 public static class ProjectenEndpoints
 {
     public static void MapProjectenEndpoints(this IEndpointRouteBuilder app)
@@ -16,8 +16,9 @@ public static class ProjectenEndpoints
                 : Results.NotFound());
 
         // POST
-        app.MapPost("/projecten", async (ProjectenCreateDto dto, portofolioDB db) =>
+        app.MapPost("/projecten", async (HttpContext context, IAntiforgery antiforgery, ProjectenCreateDto dto, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             var project = new Projecten
             {
                 title = dto.title,
@@ -34,8 +35,9 @@ public static class ProjectenEndpoints
         }).RequireAuthorization("CanEdit");
 
         // PUT
-        app.MapPut("/projecten/{id}", async (int id, ProjectenUpdateDto dto, portofolioDB db) =>
+        app.MapPut("/projecten/{id}", async (HttpContext context, IAntiforgery antiforgery, int id, ProjectenUpdateDto dto, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             var project = await db.Projecten.FindAsync(id);
 
             if (project is null) return Results.NotFound();
@@ -52,8 +54,9 @@ public static class ProjectenEndpoints
         }).RequireAuthorization("CanEdit");
 
         // DELETE
-        app.MapDelete("/projecten/{id}", async (int id, portofolioDB db) =>
+        app.MapDelete("/projecten/{id}", async (HttpContext context, IAntiforgery antiforgery, int id, portofolioDB db) =>
         {
+            await antiforgery.ValidateRequestAsync(context);
             if (await db.Projecten.FindAsync(id) is Projecten project)
             {
                 db.Projecten.Remove(project);

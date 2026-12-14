@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Antiforgery;
 
 public static class LoginEndpoint
 {
@@ -46,5 +47,16 @@ public static class LoginEndpoint
             await signInManager.SignOutAsync();
             return Results.Ok();
         });
+
+        app.MapGet("/security/csrf",
+    (IAntiforgery antiforgery, HttpContext context) =>
+    {
+        var tokens = antiforgery.GetAndStoreTokens(context);
+
+        return Results.Ok(new
+        {
+            token = tokens.RequestToken
+        });
+    });
     }
 }
