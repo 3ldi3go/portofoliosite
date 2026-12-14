@@ -28,34 +28,51 @@ public class DeleteTests_posts : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
-    [Fact]
-    public async Task fout_bij_DELETE_met_verkeerde_rol()
+ [Fact]
+public async Task fout_bij_DELETE_met_verkeerde_rol()
+{
+    var client = _factory.CreateClient();
+    var scope = _factory.Services.CreateScope();
+
+    var user = await TemporaryUser.CreateTemporaryUser(
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>());
+
+    try
     {
-        var client = _factory.CreateClient();
-        var scope = _factory.Services.CreateScope();
-
-        var user = await TemporaryUser.CreateTemporaryUser(scope.ServiceProvider.GetRequiredService<UserManager<User>>());
-
-        try
+        var loginDto = new LoginDTO
         {
-            var loginDto = new LoginDTO
-            {
-                email = user.Email,
-                password = "Test123!"
-            };
+            email = user.Email,
+            password = "Test123!"
+        };
 
-            var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
+        await client.PostAsJsonAsync("/login", loginDto);
 
-            var response = await client.DeleteAsync("/posts/1");
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
 
-            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
-        }
-        finally
-        {
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-            await userManager.DeleteAsync(user);
-        }
+        var request = new HttpRequestMessage(
+            HttpMethod.Delete,
+            "/posts/1");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.Forbidden,
+            response.StatusCode);
     }
+    finally
+    {
+        var userManager =
+            scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+        await userManager.DeleteAsync(user);
+    }
+}
 
     [Fact]
     public async Task DELETE_met_juiste_rol()
@@ -77,20 +94,43 @@ public class DeleteTests_posts : IClassFixture<WebApplicationFactory<Program>>
 
         var user = await TemporaryUser.CreateTemporaryAdmin(scope.ServiceProvider.GetRequiredService<UserManager<User>>(), "Admin");
 
-        try
+                try
         {
             var loginDto = new LoginDTO
             {
                 email = user.Email,
                 password = "Test123!"
             };
-            var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
-            await client.DeleteAsync($"/posts/{postId}");
-            var checkDeletedPost = await client.GetAsync($"/posts/{postId}");
 
-            Assert.Equal(HttpStatusCode.NotFound, checkDeletedPost.StatusCode);
+            await client.PostAsJsonAsync("/login", loginDto);
+
+            var csrfResponse =
+                await client.GetFromJsonAsync<CsrfResponse>(
+                    "/security/csrf-token");
+
+            var request = new HttpRequestMessage(
+                HttpMethod.Delete,
+                $"/posts/{postId}");
+
+            request.Headers.Add(
+                "X-CSRF-TOKEN",
+                csrfResponse!.Token);
+
+            var deleteResponse =
+                await client.SendAsync(request);
+
+            Assert.Equal(
+                HttpStatusCode.OK,
+                deleteResponse.StatusCode);
+
+            var checkDeletedPost =
+                await client.GetAsync($"/posts/{postId}");
+
+            Assert.Equal(
+                HttpStatusCode.NotFound,
+                checkDeletedPost.StatusCode);
         }
-        finally
+                finally
         {
             var cleanupScope = _factory.Services.CreateScope();
             var dbCleanup = cleanupScope.ServiceProvider.GetRequiredService<portofolioDB>();

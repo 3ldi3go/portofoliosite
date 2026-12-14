@@ -44,7 +44,8 @@ public async Task fout_bij_POST_zonder_juiste_rol()
     var client = _factory.CreateClient();
     var scope = _factory.Services.CreateScope();
 
-    var user = await TemporaryUser.CreateTemporaryUser(scope.ServiceProvider.GetRequiredService<UserManager<User>>());
+    var user = await TemporaryUser.CreateTemporaryUser(
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>());
 
     try
     {
@@ -54,24 +55,40 @@ public async Task fout_bij_POST_zonder_juiste_rol()
             password = "Test123!"
         };
 
-        var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
+        await client.PostAsJsonAsync("/login", loginDto);
 
-        var response = await client.PostAsJsonAsync("/posts",
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+        var request = new HttpRequestMessage(
+            HttpMethod.Post,
+            "/posts");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        request.Content = JsonContent.Create(
             new PostCreateDto
             {
-            title = "Test Post",
-            description = "Test Beschrijving",
-            date = "2000-01-01"
-        });    
+                title = "Test Post",
+                description = "Test Beschrijving",
+                date = "2000-01-01"
+            });
 
-        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.Forbidden,
+            response.StatusCode);
     }
     finally
-    {   
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    {
+        var userManager =
+            scope.ServiceProvider.GetRequiredService<UserManager<User>>();
 
         await userManager.DeleteAsync(user);
-
     }
 }
 
@@ -94,31 +111,48 @@ public async Task POST_met_juiste_rol()
             password = "Test123!"
         };
 
-        var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
+        await client.PostAsJsonAsync("/login", loginDto);
 
-        var response = await client.PostAsJsonAsync("/posts",
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+        var request = new HttpRequestMessage(
+            HttpMethod.Post,
+            "/posts");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        request.Content = JsonContent.Create(
             new PostCreateDto
             {
-            title = "Test Post",
-            description = "Test Beschrijving",
-            date = "2000-01-01"
-        });
+                title = "Test Post",
+                description = "Test Beschrijving",
+                date = "2000-01-01"
+            });
 
-        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.Created,
+            response.StatusCode);
     }
     finally
     {
         var db = scope.ServiceProvider
-        .GetRequiredService<portofolioDB>();
+            .GetRequiredService<portofolioDB>();
 
         var post = db.Posts
-        .FirstOrDefault(p => p.title == "Test Post");
+            .FirstOrDefault(p => p.title == "Test Post");
 
         if (post != null)
         {
             db.Posts.Remove(post);
             await db.SaveChangesAsync();
         }
+
         var userManager = scope.ServiceProvider
             .GetRequiredService<UserManager<User>>();
 

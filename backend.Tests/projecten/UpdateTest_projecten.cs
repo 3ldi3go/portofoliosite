@@ -37,12 +37,13 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
     }
 
     [Fact]
-    public async Task fout_bij_PUT_met_verkeerde_rol()
-    {
-        var client = _factory.CreateClient();
+public async Task fout_bij_PUT_met_verkeerde_rol()
+{
+    var client = _factory.CreateClient();
     var scope = _factory.Services.CreateScope();
 
-    var user = await TemporaryUser.CreateTemporaryUser(scope.ServiceProvider.GetRequiredService<UserManager<User>>());
+    var user = await TemporaryUser.CreateTemporaryUser(
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>());
 
     try
     {
@@ -52,9 +53,21 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
             password = "Test123!"
         };
 
-        var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
+        await client.PostAsJsonAsync("/login", loginDto);
 
-        var response = await client.PutAsJsonAsync("/projecten/1",
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+        var request = new HttpRequestMessage(
+            HttpMethod.Put,
+            "/projecten/1");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        request.Content = JsonContent.Create(
             new ProjectenUpdateDto
             {
                 title = "Test Project",
@@ -64,16 +77,20 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
                 date = "2000-01-01"
             });
 
-        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.Forbidden,
+            response.StatusCode);
     }
     finally
-    {   
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    {
+        var userManager =
+            scope.ServiceProvider.GetRequiredService<UserManager<User>>();
 
         await userManager.DeleteAsync(user);
-
     }
-    }
+}
 
     [Fact]
     public async Task PUT_met_juiste_rol()
@@ -115,7 +132,19 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
 
             var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
 
-            var response = await client.PutAsJsonAsync($"/projecten/{projectId}",
+            var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+            var request = new HttpRequestMessage(
+                HttpMethod.Put,
+                $"/projecten/{projectId}");
+
+            request.Headers.Add(
+                "X-CSRF-TOKEN",
+                csrfResponse!.Token);
+
+            request.Content = JsonContent.Create(
                 new ProjectenUpdateDto
                 {
                     title = "Test Project1",
@@ -124,6 +153,8 @@ public class UpdateTest_projecten : IClassFixture<WebApplicationFactory<Program>
                     link = "https://test1.com/image.jpg",
                     date = "2000-11-03"
                 });
+
+            var response = await client.SendAsync(request);
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         }

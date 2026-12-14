@@ -35,94 +35,146 @@ public class UpdateTest_posts : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
-    public async Task fout_bij_PUT_met_verkeerde_rol()
+public async Task fout_bij_PUT_met_verkeerde_rol()
+{
+    var client = _factory.CreateClient();
+    var scope = _factory.Services.CreateScope();
+
+    var user = await TemporaryUser.CreateTemporaryUser(
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>());
+
+    try
     {
-        var client = _factory.CreateClient();
-        var scope = _factory.Services.CreateScope();
-
-        var user = await TemporaryUser.CreateTemporaryUser(scope.ServiceProvider.GetRequiredService<UserManager<User>>());
-
-        try
+        var loginDto = new LoginDTO
         {
-            var loginDto = new LoginDTO
-            {
-                email = user.Email,
-                password = "Test123!"
-            };
-            var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
+            email = user.Email,
+            password = "Test123!"
+        };
 
-            var response = await client.PutAsJsonAsync("/posts/1",
-                new PostUpdateDto
-                {
-                    title = "Test Post Updated",
-                    description = "Test Beschrijving Updated",
-                    date = "2000-01-02"
-                });
-            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        await client.PostAsJsonAsync("/login", loginDto);
+
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+        var request = new HttpRequestMessage(
+            HttpMethod.Put,
+            "/posts/1");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        request.Content = JsonContent.Create(
+            new PostUpdateDto
+            {
+                title = "Test Post Updated",
+                description = "Test Beschrijving Updated",
+                date = "2000-01-02"
+            });
+
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.Forbidden,
+            response.StatusCode);
     }
     finally
     {
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var userManager =
+            scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
         await userManager.DeleteAsync(user);
     }
-    }
+}
 
-    [Fact]
-    public async Task PUT_met_juiste_rol()
+ [Fact]
+public async Task PUT_met_juiste_rol()
+{
+    var client = _factory.CreateClient();
+    var scope = _factory.Services.CreateScope();
+
+    var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
+
+    var post = new Posts
     {
-        var client = _factory.CreateClient();
-        var scope = _factory.Services.CreateScope();
+        title = "Test Post",
+        description = "Test",
+        date = "2026-01-01"
+    };
 
-        var db = scope.ServiceProvider.GetRequiredService<portofolioDB>();
-        var post = new Posts
+    await db.Posts.AddAsync(post);
+    await db.SaveChangesAsync();
+
+    var postId = post.id;
+
+    var originalTitle = post.title;
+    var originalDescription = post.description;
+    var originalDate = post.date;
+
+    var user = await TemporaryUser.CreateTemporaryAdmin(
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>(),
+        "Admin");
+
+    try
+    {
+        var loginDto = new LoginDTO
         {
-            title = "Test Post",
-            description = "Test",
-            date = "2026-01-01"
-        };  
-        await db.Posts.AddAsync(post);
-        await db.SaveChangesAsync();
+            email = user.Email,
+            password = "Test123!"
+        };
 
-        var postId = post?.id;
-        var originalTitle = post?.title;
-        var originalDescription = post?.description;
-        var originalDate = post?.date;
+        await client.PostAsJsonAsync("/login", loginDto);
 
-        var user = await TemporaryUser.CreateTemporaryAdmin(scope.ServiceProvider.GetRequiredService<UserManager<User>>(), "Admin");
+        var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
 
-        try
-        {
-            var loginDto = new LoginDTO
+        var request = new HttpRequestMessage(
+            HttpMethod.Put,
+            $"/posts/{postId}");
+
+        request.Headers.Add(
+            "X-CSRF-TOKEN",
+            csrfResponse!.Token);
+
+        request.Content = JsonContent.Create(
+            new PostUpdateDto
             {
-                email = user.Email,
-                password = "Test123!"
-            };
-            var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
-            
-            var response = await client.PutAsJsonAsync($"/posts/{postId}",
-                new PostUpdateDto
-                {
-                    title = "Test Post Updated",
-                    description = "Test Beschrijving Updated",
-                    date = "2000-01-02"
-                });
-            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-        }
-        finally
-        {
-            using var cleanupScope = _factory.Services.CreateScope();
-            var cleanupDb = cleanupScope.ServiceProvider.GetRequiredService<portofolioDB>();
-            var tPost = cleanupDb.Posts.FirstOrDefault(p => p.id == postId);
-            if (tPost != null)
-            {
-                tPost.title = originalTitle;
-                tPost.description = originalDescription;
-                tPost.date = originalDate;
-                await cleanupDb.SaveChangesAsync();
-            }
+                title = "Test Post Updated",
+                description = "Test Beschrijving Updated",
+                date = "2000-01-02"
+            });
 
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-            await userManager.DeleteAsync(user);
-        }
+        var response = await client.SendAsync(request);
+
+        Assert.Equal(
+            HttpStatusCode.NoContent,
+            response.StatusCode);
     }
+    finally
+    {
+        using var cleanupScope = _factory.Services.CreateScope();
+
+        var cleanupDb =
+            cleanupScope.ServiceProvider.GetRequiredService<portofolioDB>();
+
+        var tPost =
+            cleanupDb.Posts.FirstOrDefault(p => p.id == postId);
+
+        if (tPost != null)
+        {
+            tPost.title = originalTitle;
+            tPost.description = originalDescription;
+            tPost.date = originalDate;
+
+            await cleanupDb.SaveChangesAsync();
+        }
+
+        var userManager =
+            scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+        await userManager.DeleteAsync(user);
+    }
+}
 }

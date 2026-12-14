@@ -46,7 +46,19 @@ public class DeleteTests_projecten : IClassFixture<WebApplicationFactory<Program
 
             var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
 
-            var response = await client.DeleteAsync("/projecten/1");
+            var csrfResponse =
+                await client.GetFromJsonAsync<CsrfResponse>(
+                    "/security/csrf-token");
+
+            var request = new HttpRequestMessage(
+                HttpMethod.Delete,
+                "/projecten/1");
+
+            request.Headers.Add(
+                "X-CSRF-TOKEN",
+                csrfResponse!.Token);
+
+            var response = await client.SendAsync(request);
 
             Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         }
@@ -84,13 +96,31 @@ public class DeleteTests_projecten : IClassFixture<WebApplicationFactory<Program
         try
         {
             var loginDto = new LoginDTO
-            {
+            {   
                 email = user.Email,
                 password = "Test123!"
             };
 
             var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
-            await client.DeleteAsync($"/projecten/{projectId}");
+            var csrfResponse =
+            await client.GetFromJsonAsync<CsrfResponse>(
+                "/security/csrf-token");
+
+            var request = new HttpRequestMessage(
+                HttpMethod.Delete,
+                $"/projecten/{projectId}");
+
+            request.Headers.Add(
+                "X-CSRF-TOKEN",
+                csrfResponse!.Token);
+
+            var deleteResponse =
+                await client.SendAsync(request);
+
+            Assert.Equal(
+                HttpStatusCode.OK,
+                deleteResponse.StatusCode);
+
             var checkDeletedProject = await client.GetAsync($"/projecten/{projectId}");
 
             Assert.Equal(HttpStatusCode.NotFound, checkDeletedProject.StatusCode);
