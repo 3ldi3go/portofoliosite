@@ -1,0 +1,68 @@
+.page-whoami {
+*{box-sizing:border-box;}
+.item{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    margin: 10px auto;
+}
+.item img{
+    max-width: 300px;
+    height:auto;
+    margin: 20px;
+    border-radius: 10px;
+}
+.box{
+    width:70%;
+    max-width: 900px;
+    background-color: #e3f2fd;
+    padding: 20px; 
+    margin: 30px 20px;
+    border-radius: 10px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align:center;
+    font-size: 1rem;
+}
+h2{text-align:left;
+    font-size: 2.5rem;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align:center;
+    font-style:italic;
+}
+ul{ 
+    text-align:left;
+    list-style-position:inside;
+    list-style-type:none;
+    padding: 20px;
+    margin: 20px auto;
+}
+.hobbies{
+    text-align:center;
+    max-width: 500px;
+}
+.skills{text-align:center;
+    list-style-type:none;
+}
+@media (max-width: 600px){
+.box{
+        width:80%;
+        height:auto;
+    }
+.item{
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        margin: 20px auto;
+    }
+}
+@media (max-width: 400px){
+.item img{
+        max-width: 250px;
+        height:auto;
+        margin: 10px;
+    }
+}
+
+}

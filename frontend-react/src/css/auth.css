@@ -1,0 +1,45 @@
+
+.page-auth .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #e3f2fd;
+  border-radius: 12px;
+}
+
+.page-auth .auth-form input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #90a4ae;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.page-auth .auth-form input:focus-visible,
+.page-auth .auth-form button:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}
+
+.page-auth .auth-form button {
+  margin-top: 0.75rem;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: #0d47a1;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-auth .auth-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.page-auth .auth-error {
+  margin: 0.5rem 0 0;
+  color: #b71c1c;
+}

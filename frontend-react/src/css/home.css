@@ -1,0 +1,138 @@
+.page-home {
+*{box-sizing:border-box;}
+.item{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    gap: 2rem;
+}
+.box{
+    width:60%;
+    max-width: 800px;
+    background-color:#e3f2fd;
+    padding: 20px; 
+    margin: 2rem; 
+    border-radius: 10px;
+    position:relative;
+}
+.references{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    margin: 2rem;
+    padding: 20px;
+    background-color:#e3f2fd;
+    height: fit-content;
+    border-radius: 10px;
+}
+.references img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain; 
+
+}
+.references img[src*="linkedin" i],
+.references a[href*="linkedin" i] img {
+    transform: scale(1.6);
+}
+ul{
+    display:flex;
+    background-color:#e3f2fd;
+    max-width:20%;
+    max-height: 200px;
+    text-align:left;
+    list-style-position:inside;
+    list-style-type:none;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    transition: max-width 2s, max-height 2s;
+}
+li img{ 
+    width: 50px;
+    height: 50px;
+    margin-left:0px;
+}
+.belangrijk{
+    display:flex;
+    flex-direction:row;
+}
+.belangrijk a{
+    background-color:#031126;
+    border-color:#e3f2fd;
+    color:#e3f2fd;
+    border-style: solid;
+    border-width: 10px;
+    border-radius: 10px;
+    height: 40%;
+    text-align:center;
+    margin: 50px 50px;
+    padding:150px;
+    position:relative;
+    justify-content:center;
+    text-decoration:none;
+}
+.belangrijk .wieBenIk{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../../public/img/whoami.jpg");
+    background-size:cover;
+    background-position:center;
+}
+.belangrijk .projecten{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../../public/img/html-example.jpg");
+    background-size:cover;
+    background-position:center;
+}
+.belangrijk .blog{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../../public/img/blog.jpg");
+    background-size:cover;
+    background-position:center;
+}
+@media (max-width: 600px){
+.box{
+        width:80%;
+        height:auto;
+        justify-content:center;
+    }
+.belangrijk{
+        margin: 20px 20px;
+        flex-direction:column;
+    }
+}
+@media (max-width: 400px){
+.box{
+        width:90%;
+        height:auto;
+        justify-content:center;
+    }
+.belangrijk{
+        flex-direction:column !important;
+        align-items:center;
+        width:100%;
+        gap: 1rem;
+    }
+.belangrijk a{
+        width:90%;
+        margin: 10px 0;
+        padding: 80px; 
+    }
+.item{
+        flex-direction:column !important;
+        gap: 1rem;
+        width:100%;
+    }
+.references{
+        flex-direction:row;
+        align-items:center;
+        width:60%;
+        padding: 10px;
+    }
+.references img{
+        width:80px;
+        height:80px;
+    }
+}
+
+}

@@ -1,0 +1,79 @@
+.form-modal {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+}
+
+.form-modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.form-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.form-modal h3 {
+  margin: 0;
+}
+
+.form-modal-veld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-modal input,
+.form-modal textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #90a4ae;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.form-modal-error {
+  margin: 0;
+  color: #b71c1c;
+}
+
+.form-modal-knoppen {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.form-modal-knoppen button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #90a4ae;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-modal-knoppen .primair {
+  border-color: #0d47a1;
+  background: #0d47a1;
+  color: #fff;
+}
+
+.form-modal-knoppen .gevaar {
+  border-color: #b71c1c;
+  background: #b71c1c;
+  color: #fff;
+}
+
+.form-modal-knoppen button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-modal :focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}

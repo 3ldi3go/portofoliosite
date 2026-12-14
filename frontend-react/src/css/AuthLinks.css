@@ -1,0 +1,5 @@
+/* foutmelding naast de navbar-links als uitloggen niet lukt */
+.nav-fout {
+  margin-left: 0.5rem;
+  color: #ffcdd2;
+}
