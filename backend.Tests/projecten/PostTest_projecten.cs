@@ -60,7 +60,7 @@ public async Task fout_bij_POST_zonder_juiste_rol()
 
         var csrfResponse =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
         var request = new HttpRequestMessage(
             HttpMethod.Post,
@@ -119,7 +119,7 @@ public async Task POST_met_juiste_rol()
         // CSRF-token ophalen
         var csrfResponse =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
         var request = new HttpRequestMessage(
             HttpMethod.Post,

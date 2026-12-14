@@ -55,7 +55,7 @@ public async Task fout_bij_PUT_met_verkeerde_rol()
 
         var csrfResponse =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
         var request = new HttpRequestMessage(
             HttpMethod.Put,
@@ -128,7 +128,7 @@ public async Task PUT_met_juiste_rol()
 
         var csrfResponse =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
         var request = new HttpRequestMessage(
             HttpMethod.Put,

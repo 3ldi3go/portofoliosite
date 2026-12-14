@@ -50,7 +50,7 @@ export function logout() {
 }
 
 export async function getCsrfToken() {
-  const response = await fetch('/api/security/csrf-token', {
+  const response = await fetch('/api/security/csrf', {
     credentials: 'include',
     cache: 'no-store'
   });

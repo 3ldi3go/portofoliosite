@@ -10,7 +10,7 @@ public static class TestHelpers
     {
         var response =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
         return response!.Token;
     }

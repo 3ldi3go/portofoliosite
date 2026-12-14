@@ -48,7 +48,7 @@ public class DeleteTests_projecten : IClassFixture<WebApplicationFactory<Program
 
             var csrfResponse =
                 await client.GetFromJsonAsync<CsrfResponse>(
-                    "/security/csrf-token");
+                    "/security/csrf");
 
             var request = new HttpRequestMessage(
                 HttpMethod.Delete,
@@ -104,7 +104,7 @@ public class DeleteTests_projecten : IClassFixture<WebApplicationFactory<Program
             var loginResponse = await client.PostAsJsonAsync("/login", loginDto);
             var csrfResponse =
             await client.GetFromJsonAsync<CsrfResponse>(
-                "/security/csrf-token");
+                "/security/csrf");
 
             var request = new HttpRequestMessage(
                 HttpMethod.Delete,
